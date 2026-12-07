@@ -136,11 +136,12 @@ body.fon #intro,body.fon #help{display:none!important}
 .of-red{border-color:rgba(181,18,27,.75);background:rgba(181,18,27,.10)}
 .of-green{border-color:rgba(47,168,106,.7);background:rgba(47,168,106,.09)}
 .of-white{border-color:rgba(255,255,255,.35)}
-.of-btn{display:flex;align-items:center;justify-content:center;min-height:68px;line-height:1.25;padding-top:10px;padding-bottom:10px;box-sizing:border-box;width:100%;margin-top:auto;text-decoration:none;font-size:16px;padding:14px 16px;text-align:center;border:0;cursor:pointer;white-space:normal}
+.of-btn{display:flex;align-items:center;justify-content:center;min-height:46px;line-height:1.2;box-sizing:border-box;width:100%;margin-top:auto;text-decoration:none;font-size:15px;padding:10px 14px;text-align:center;border:0;cursor:pointer;white-space:normal}
 .of-btn-red{background:#b5121b!important;color:#fff!important}.of-btn-red:hover{background:#9a0f17!important}
 .of-btn-green{background:#2fa86a!important;color:#fff!important}.of-btn-green:hover{background:#268c58!important}
 .of-btn-white{background:#fff!important;color:#141418!important}.of-btn-white:hover{background:#e9e9ee!important}
 .of-btn[disabled]{opacity:1;cursor:default}
+.of-hint{margin:0 0 14px!important;font-size:14px;color:var(--muted);text-align:center}.of-hint[hidden]{display:none}
 .of-ok{margin:10px 0 0!important;font-size:14px;font-weight:700;color:var(--ink)!important}
 .of-link{display:block;margin-top:8px;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline}
 
@@ -300,13 +301,14 @@ body.fon #intro,body.fon #help{display:none!important}
             </div>
             <div class="of of-white">
               <b class="fx-title">Программа «Избавляемся от&nbsp;осуждения»</b>
-              <p class="of-sub">Недорогая программа о&nbsp;том, как перестать оглядываться на&nbsp;чужое мнение</p>
+              <p class="of-sub">Краткий курс о&nbsp;том, как перестать оглядываться на&nbsp;чужое мнение</p>
               <p>Одна ваша ситуация, где вы молчите, соглашаетесь или уступаете, потому что боитесь чужой реакции. Выйдет к Новому году.</p>
               <button class="btn of-btn of-btn-white" type="button" data-kind="program">Оставить заявку</button>
             </div>
           </div>
         </section>
       </div>
+      <p class="of-hint" id="ofHint" hidden>Ниже можно подробно изучить, что происходило с&nbsp;психикой в&nbsp;каждом разговоре, и&nbsp;все ваши ответы по&nbsp;ходам.</p>
     </div>
   </section>
 
@@ -1753,7 +1755,7 @@ function showFinal(){
   const WITH = {bar:'с Евгением', office:'с Артёмом', cafe:'с Мариной'};
   const worst = all.map(x=>({id:x.id, miss:x.p.filter(p=>!p.best).length})).sort((a,b)=>b.miss-a.miss)[0];
   $('#ctaScore').textContent = good === total ? 'Вы выбрали сильный ответ во всех ' + total + ' ходах.' : 'Вы выбрали сильный ответ в ' + good + ' из ' + total + ' ходов. Сложнее всего было ' + WITH[worst.id] + '.';
-  $('#ctaRow').hidden = false; $('#endText').after($('#ctaRow')); $('#razbor').after($('.fx-offers')); $('#end .card').classList.add('wide');
+  $('#ctaRow').hidden = false; $('#endText').after($('#ctaRow')); $('#ctaRow').after($('.fx-offers')); $('.fx-offers').after($('#ofHint')); $('#ofHint').hidden = false; $('#end .card').classList.add('wide');
   $('#end .card').scrollTop = 0;
 }
 $('#again').addEventListener('click', ()=>{
