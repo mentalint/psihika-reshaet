@@ -102,7 +102,7 @@ body.fon #intro,body.fon #help{display:none!important}
 #end .card.wide{max-width:1080px;padding:22px 26px}
 #end .card.wide .verdict{margin:4px 0 4px}
 #end .card.wide #endText{margin-bottom:12px}
-.fx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"score note" "offers offers";gap:12px;margin:4px 0 14px}
+.fx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"score note";gap:12px;margin:4px 0 14px}
 .fx-grid[hidden]{display:none}
 .fx{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.03)}
 .fx .eyebrow{display:block;margin-bottom:6px}
@@ -126,7 +126,7 @@ body.fon #intro,body.fon #help{display:none!important}
 .fx-tariffs span{font-size:12px;color:var(--muted);font-weight:700}
 .fx-tariffs s{font-size:12px;color:var(--muted)}
 .fx-tariffs b{font-size:18px;color:var(--amber)}
-.fx-offers{grid-area:offers}
+#end .fx-offers{margin:16px 0 14px}
 .of-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
 .of{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(255,255,255,.03)}
 .of .fx-head{margin-bottom:8px}.of .fx-head img{width:56px;height:68px}.of .fx-head .fx-title{margin:0}
@@ -145,7 +145,7 @@ body.fon #intro,body.fon #help{display:none!important}
 .of-link{display:block;margin-top:8px;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline}
 
 .fx-btn{text-decoration:none;font-size:17px;padding:16px 26px;white-space:nowrap;text-align:center}
-@media (max-width:760px){.fx-grid{grid-template-columns:1fr;grid-template-areas:"score" "offers" "note"}.fx{padding:12px 14px}.fx-head img{width:64px;height:80px}.fx-price{flex-direction:column;align-items:stretch}.fx-btn{white-space:normal}}
+@media (max-width:760px){.fx-grid{grid-template-columns:1fr;grid-template-areas:"score" "note"}.fx{padding:12px 14px}.fx-head img{width:64px;height:80px}.fx-price{flex-direction:column;align-items:stretch}.fx-btn{white-space:normal}}
 @media (max-width:420px){.fx-tariffs{grid-template-columns:1fr}.fx-tariffs div{flex-direction:row;align-items:baseline;gap:8px}.fx-tariffs span{flex:1}}
 @media (max-width:520px){.cta-box{flex-direction:column;gap:10px}.cta-box img{width:72px}}
 .reward-card{text-align:center;position:relative;z-index:2}
@@ -179,6 +179,8 @@ body.fon #intro,body.fon #help{display:none!important}
 .profile b{font-family:var(--f-display);font-size:20px}
 .profile p{margin:6px 0 0;font-size:14px}
 .razbor{display:grid;gap:10px;margin-top:8px}
+.rz-full{display:grid;gap:10px;margin-top:14px}
+.rz-mh{font-family:var(--f-display);color:var(--amber);font-size:16px;margin-top:6px}
 .rz{border-top:1px solid var(--line);padding-top:10px;font-size:14px;line-height:1.45}
 .rz .q{color:var(--muted);font-size:12px}
 .rz .best{color:var(--green)}
@@ -298,10 +300,10 @@ body.fon #intro,body.fon #help{display:none!important}
               <button class="btn of-btn of-btn-green" type="button" data-lead="Тренинг «Психика решает» (февраль–март)" data-ok="Заявка принята. Пришлём приглашение на почту, как только откроем запись.">Оставить заявку на тренинг</button>
             </div>
             <div class="of of-white">
-              <b class="fx-title">Мини-программа за&nbsp;1&nbsp;990&nbsp;₽</b>
-              <p class="of-sub">Как перестать оглядываться на чужое мнение</p>
+              <b class="fx-title">Программа «Избавляемся от&nbsp;осуждения»</b>
+              <p class="of-sub">Недорогая программа о&nbsp;том, как перестать оглядываться на&nbsp;чужое мнение</p>
               <p>Одна ваша ситуация, где вы молчите, соглашаетесь или уступаете, потому что боитесь чужой реакции. Выйдет к Новому году.</p>
-              <button class="btn of-btn of-btn-white" type="button" data-lead="Мини-программа про чужое мнение (1 990 ₽)" data-ok="Заявка принята. Напишем на почту, когда программа выйдет.">Оставить заявку</button>
+              <button class="btn of-btn of-btn-white" type="button" data-lead="Программа «Избавляемся от осуждения»" data-ok="Заявка принята. Напишем на почту, когда программа выйдет.">Оставить заявку</button>
             </div>
           </div>
         </section>
@@ -1734,6 +1736,16 @@ function showFinal(){
     add('q', m.lesson);
     rz.appendChild(el);
   }
+  const FULL = {bar:'Разговор с Евгением', office:'Разговор с Артёмом', cafe:'Разговор с Мариной'};
+  const full = document.createElement('div'); full.className = 'rz-full';
+  const fl = document.createElement('span'); fl.className = 'eyebrow'; fl.textContent = 'Разбор по ходам'; full.appendChild(fl);
+  for(const id of ['bar','office','cafe']){
+    const picks = results[id] || [];
+    if(!picks.length) continue;
+    const h = document.createElement('div'); h.className = 'rz-mh'; h.textContent = FULL[id]; full.appendChild(h);
+    full.appendChild(razborEl(MISSIONS[id], picks));
+  }
+  rz.appendChild(full);
   $('#again').hidden = false; $('#again').textContent = 'Начать заново'; $('#again').classList.add('ghost');
   $('#razbor').after($('#again').parentElement);
   $('#back').hidden = true;
@@ -1742,7 +1754,7 @@ function showFinal(){
   const WITH = {bar:'с Евгением', office:'с Артёмом', cafe:'с Мариной'};
   const worst = all.map(x=>({id:x.id, miss:x.p.filter(p=>!p.best).length})).sort((a,b)=>b.miss-a.miss)[0];
   $('#ctaScore').textContent = good === total ? 'Вы выбрали сильный ответ во всех ' + total + ' ходах.' : 'Вы выбрали сильный ответ в ' + good + ' из ' + total + ' ходов. Сложнее всего было ' + WITH[worst.id] + '.';
-  $('#ctaRow').hidden = false; $('#endText').after($('#ctaRow')); $('#end .card').classList.add('wide');
+  $('#ctaRow').hidden = false; $('#endText').after($('#ctaRow')); $('#razbor').after($('.fx-offers')); $('#end .card').classList.add('wide');
   $('#end .card').scrollTop = 0;
 }
 $('#again').addEventListener('click', ()=>{
