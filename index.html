@@ -1966,7 +1966,7 @@ const OF_DONE = {consult:'Заявка на консультацию отпра�
 document.querySelectorAll('.of [data-kind]').forEach(el=>{
   el.addEventListener('click', ()=>{
     if(el.disabled) return;
-    if(window.parent===window){ window.open('https://davidsarkisyan.com/game','_top'); return; }
+    if(window.parent===window){ window.open('https://davidsarkisyan.com/game' + (/demo-final/.test(location.hash) ? '#demo-final' : ''),'_top'); return; }
     window.parent.postMessage({type:'psihika:apply', kind:el.dataset.kind}, '*');
   });
 });
