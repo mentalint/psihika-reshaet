@@ -1944,6 +1944,17 @@ camera.position.set(-8.6,2.6,28.5);
 requestAnimationFrame(tick);
 addEventListener('resize', ()=>{ camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 if(matchMedia('(pointer:coarse)').matches) $('#help').hidden = true;
+// Скрытый показ финала для проверки (адрес с #demo-final): примерные ответы, один промах в каждом разговоре
+if(/demo-final/.test(location.hash)) setTimeout(()=>{ try{
+  for(const id of ['bar','office','cafe']){
+    resetState(); const m = MISSIONS[id];
+    m.rounds.forEach((R,r)=>{ const i = Math.max(0, r===1 ? R.opts.findIndex(o=>!o.best) : R.opts.findIndex(o=>o.best)), o = R.opts[i];
+      st.picks.push({round:r, i, text:o.t, npc:val(R.npc), reply:val(o.r), note:val(o.note), imp:val(o.imp) || '', best:!!o.best}); });
+    results[id] = st.picks.slice();
+  }
+  story.deal = {m:2, debts:1.5, total:3.5}; story.pay = Math.round(1.5e6*.15);
+  document.body.classList.remove('fon'); $('#intro').hidden = true; showFinal();
+}catch(e){ console.error(e); } }, 600);
 })();
 
 // Фон на сайте (davidsarkisyan.com/game): пока человек вводит почту, видна сама игра без заставки
